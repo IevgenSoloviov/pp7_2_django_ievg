@@ -1,0 +1,17 @@
+# Entorn virtual
+env/
+venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Base de dades
+db.sqlite3
+
+# Fitxers del sistema
+*.swp
+.DS_Store
+
+# VSCode (si el fas servir)
+.vscode/

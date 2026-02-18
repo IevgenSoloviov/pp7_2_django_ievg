@@ -1,0 +1,15 @@
+{% extends "movies/base.html" %}
+{% block content %}
+
+<div class="card">
+  <h3>Afegir actor a: {{ movie.title }}</h3>
+
+  <form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn primary" type="submit">Afegir</button>
+    <a class="btn" href="{% url 'movie_detail' movie.pk %}">Cancel·lar</a>
+  </form>
+</div>
+
+{% endblock %}

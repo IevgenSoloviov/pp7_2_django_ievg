@@ -1,0 +1,26 @@
+{% extends "movies/base.html" %}
+{% block content %}
+
+<div class="card">
+  <h3>{{ movie.title }}</h3>
+  <p><strong>Director:</strong> {{ movie.director }}</p>
+  <p><strong>Any:</strong> {{ movie.year }}</p>
+
+  <p><strong>Actors protagonistes:</strong></p>
+  <ul>
+    {% for actor in movie.actors.all %}
+      <li>
+        {{ actor.name }}
+        <a class="btn danger" href="{% url 'actor_delete' actor.pk %}">Eliminar</a>
+      </li>
+    {% empty %}
+      <li>No hi ha actors encara.</li>
+    {% endfor %}
+  </ul>
+
+  <a class="btn primary" href="{% url 'actor_create' movie.pk %}">+ Afegir actor</a>
+</div>
+
+<a class="btn" href="{% url 'movie_list' %}">← Tornar</a>
+
+{% endblock %}

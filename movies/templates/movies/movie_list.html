@@ -1,0 +1,16 @@
+{% extends "movies/base.html" %}
+{% block content %}
+
+{% for movie in movies %}
+  <div class="card">
+    <h3><a href="{% url 'movie_detail' movie.pk %}">{{ movie.title }}</a></h3>
+    <p><strong>Director:</strong> {{ movie.director }}</p>
+    <p><strong>Any:</strong> {{ movie.year }}</p>
+    <a class="btn" href="{% url 'movie_update' movie.pk %}">Editar</a>
+    <a class="btn danger" href="{% url 'movie_delete' movie.pk %}">Eliminar</a>
+  </div>
+{% empty %}
+  <p>No hi ha pel·lícules encara.</p>
+{% endfor %}
+
+{% endblock %}

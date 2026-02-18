@@ -1,0 +1,15 @@
+{% extends "movies/base.html" %}
+{% block content %}
+
+<div class="card">
+  <h3>Eliminar actor</h3>
+  <p>Segur que vols eliminar <strong>{{ actor.name }}</strong>?</p>
+
+  <form method="post">
+    {% csrf_token %}
+    <button class="btn danger" type="submit">Sí, eliminar</button>
+    <a class="btn" href="{% url 'movie_detail' actor.movie.pk %}">Cancel·lar</a>
+  </form>
+</div>
+
+{% endblock %}
